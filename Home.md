@@ -9,6 +9,8 @@ ScratchGonnect is a Scratch API wrapper written in Go and allows you to easily a
 
 # Documentation
 
+### [Documentation](https://github.com/kejjtoli/ScratchGonnect/wiki/Documentation)
+
 # Installation
 
 **Run this command in your terminal in order to use this package**
