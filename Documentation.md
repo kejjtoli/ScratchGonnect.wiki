@@ -54,6 +54,49 @@ user.PostComment(*session, "content", "parent_id", "comentee_id")
 ```
 parent_id and comentee_id parameters can be left as "", they're used for replying to other comments.
 
+# Turbowarp Cloud
+
+### Connecting to Turbowarp cloud
+```go
+// Connects to turbowarp websocket and performs handshake
+cloud := scratchgonnect.ConnectTurbowarpCloud("username", "1121839236")
+```
+If you succesfully connect to the turbowarp cloud variable websocket you will get back a cloudsocket struct, that you can use to modify cloud variables for that project. This function creates and returns a new cloudsocket struct and updates values of all variables in that project.
+
+### Setting/getting cloud variables
+```go
+// Sets variable t1 to value of 314
+cloud.SetVariable("t1", 314)
+
+// Returns value of variable t2 (may be outdated)
+v := cloud.GetVariable("t2")
+```
+
+### Listening to cloud variable changes
+```go
+// Listen for cloud messages
+func main() {
+	cloud.Listen(cloud_listener)
+}
+
+// Prints out the name of the variable that changed and it's current value
+func cloud_listener(cloud *scratchgonnect.CloudSocket, variable_name string, value int) {
+	fmt.Println(variable_name, value)
+}
+```
+Warning: The function cloud.Listen() performs an infinite loop listening to websocket messages.
+
+### Closing cloud connection
+```go
+// Closes the websocket connection to Turbowarp cloud servers
+cloud.DisconnectCloud()   
+```
+
+
+
+
+
+
 
 
 
