@@ -11,7 +11,7 @@ go mod tidy
 
 # Sessions
 
-**Creating a new session (lets you use features that require logging in)**
+### Creating a new session
 ```go
 // Log into a scratch session
 session := scratchgonnect.NewSession("username", "pass")
@@ -20,7 +20,7 @@ session := scratchgonnect.NewSession("username", "pass")
 
 # Users
 
-**Getting a user struct**
+### Getting a user struct
 ```go
 // Returns a user struct
 user := scratchgonnect.GetUser("kajtolmation")
