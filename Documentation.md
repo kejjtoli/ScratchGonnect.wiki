@@ -16,7 +16,7 @@ go mod tidy
 // Log into a scratch session
 session := scratchgonnect.NewSession("username", "pass")
 ```
-*If you log in succesfully this function should return a session struct that you can use later on for functions that require authentication. All functions that need a session struct in their parameters require creating a new session.*
+If you log in succesfully this function should return a session struct that you can use later on for functions that require authentication. All functions that need a session struct in their parameters require creating a new session.
 
 # Users
 
@@ -25,4 +25,35 @@ session := scratchgonnect.NewSession("username", "pass")
 // Returns a user struct
 user := scratchgonnect.GetUser("kajtolmation")
 ```
-*Getting a user struct is required to run functions regarding the user. If you want to reduce the amount of API calls you can make a new user object with just their id and username and most functions will work with that user.*
+Getting a user struct is required to run functions regarding the user. If you want to reduce the amount of API calls you can make a new user object with just their id and username and most functions will work with that user.
+
+### Getting followed/following users
+```go
+// Returns an array of user followers
+followers := user.GetFollowers()
+
+// Returns an array of followed users
+following := user.GetFollowing()
+```
+
+### Following/unfollowing a user
+*Requires authentication*
+```go
+// Follows user with session
+user.Follow(*session)
+
+// Unfollows user with session
+user.Unfollow(*session) 
+```
+
+### Posting comments under profile
+*Requires authentication*
+```go
+// Posts comment under profile
+user.PostComment(*session, "content", "parent_id", "comentee_id")
+```
+parent_id and comentee_id parameters can be left as "", they're used for replying to other comments.
+
+
+
+
